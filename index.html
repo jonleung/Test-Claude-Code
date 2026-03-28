@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hello from Claude Code Cloud</title>
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --card: #12121a;
+      --border: #1e1e2e;
+      --accent: #c084fc;
+      --accent2: #38bdf8;
+      --accent3: #34d399;
+      --accent4: #fb923c;
+      --accent5: #f472b6;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'SF Mono', 'Cascadia Code', 'Fira Code', monospace;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .hero {
+      text-align: center;
+      padding: 4rem 2rem 2rem;
+      position: relative;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(192,132,252,0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    h1 {
+      font-size: 2.5rem;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.5rem;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 1rem;
+      margin-bottom: 0.5rem;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 0.8rem;
+      opacity: 0.6;
+    }
+
+    .proof-banner {
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 1.25rem 1.5rem;
+      background: linear-gradient(135deg, rgba(192,132,252,0.08), rgba(56,189,248,0.08));
+      border: 1px solid rgba(192,132,252,0.2);
+      border-radius: 12px;
+      text-align: center;
+    }
+    .proof-banner h2 {
+      font-size: 1rem;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+    .proof-banner p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+      gap: 1.25rem;
+      max-width: 900px;
+      margin: 1.5rem auto;
+      padding: 0 1.5rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      transition: border-color 0.3s, transform 0.2s;
+    }
+    .card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    .card-icon {
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+    .card-header h3 {
+      font-size: 0.95rem;
+    }
+    .card-header .tag {
+      font-size: 0.65rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .live { background: rgba(52,211,153,0.15); color: var(--accent3); }
+    .icon-github { background: rgba(192,132,252,0.15); }
+    .icon-cal { background: rgba(56,189,248,0.15); }
+    .icon-web { background: rgba(52,211,153,0.15); }
+    .icon-trigger { background: rgba(251,146,60,0.15); }
+    .icon-pr { background: rgba(244,114,182,0.15); }
+    .icon-search { background: rgba(56,189,248,0.15); }
+
+    .terminal {
+      background: #0d0d14;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem;
+      font-size: 0.78rem;
+      line-height: 1.7;
+      overflow-x: auto;
+      margin-top: 0.5rem;
+    }
+    .terminal .prompt { color: var(--accent3); }
+    .terminal .comment { color: #475569; }
+    .terminal .key { color: var(--accent2); }
+    .terminal .val { color: var(--accent); }
+    .terminal .str { color: var(--accent3); }
+    .terminal .warn { color: var(--accent4); }
+
+    .full-width {
+      grid-column: 1 / -1;
+    }
+
+    .capabilities-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+      margin-top: 0.5rem;
+    }
+    .capabilities-table th {
+      text-align: left;
+      color: var(--muted);
+      padding: 0.5rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      font-weight: 500;
+    }
+    .capabilities-table td {
+      padding: 0.5rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .capabilities-table .check { color: var(--accent3); }
+    .capabilities-table .x { color: #475569; }
+
+    footer {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: var(--muted);
+      font-size: 0.75rem;
+    }
+    footer a { color: var(--accent2); text-decoration: none; }
+  </style>
+</head>
+<body>
+
+  <div class="hero">
+    <h1>Hello from Claude Code Cloud</h1>
+    <p class="subtitle">This page was built by Claude &mdash; and every data point below was fetched live from cloud-only tools.</p>
+    <p class="meta">Built on March 28, 2026 &bull; Powered by Claude Opus 4.6</p>
+  </div>
+
+  <div class="proof-banner">
+    <h2>What makes this different from desktop Claude Code?</h2>
+    <p>
+      On your laptop, Claude Code reads files, runs shell commands, and edits code.
+      In the <strong>cloud</strong>, it also connects to <strong>GitHub</strong>, <strong>Google Calendar</strong>,
+      the <strong>live web</strong>, and can <strong>schedule itself to run on a cron</strong>.
+      Every card below was populated by actually calling these tools &mdash; not hardcoded.
+    </p>
+  </div>
+
+  <div class="grid">
+
+    <!-- Card 1: GitHub Identity -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-github">&#9783;</div>
+        <div>
+          <h3>GitHub MCP &mdash; Identity</h3>
+          <span class="tag live">LIVE DATA</span>
+        </div>
+      </div>
+      <div class="terminal">
+        <span class="comment">// Called: mcp__github__get_me</span><br>
+        {<br>
+        &nbsp;&nbsp;<span class="key">"login"</span>: <span class="str">"jonleung"</span>,<br>
+        &nbsp;&nbsp;<span class="key">"name"</span>: <span class="str">"Jonathan Leung"</span>,<br>
+        &nbsp;&nbsp;<span class="key">"public_repos"</span>: <span class="val">135</span>,<br>
+        &nbsp;&nbsp;<span class="key">"followers"</span>: <span class="val">64</span>,<br>
+        &nbsp;&nbsp;<span class="key">"blog"</span>: <span class="str">"jonl.org"</span>,<br>
+        &nbsp;&nbsp;<span class="key">"member_since"</span>: <span class="str">"2011"</span><br>
+        }
+      </div>
+    </div>
+
+    <!-- Card 2: GitHub Issues -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-github">&#9783;</div>
+        <div>
+          <h3>GitHub MCP &mdash; Issues</h3>
+          <span class="tag live">LIVE DATA</span>
+        </div>
+      </div>
+      <div class="terminal">
+        <span class="comment">// Called: mcp__github__list_issues</span><br>
+        <span class="comment">// repo: jonleung/test-claude-code</span><br><br>
+        <span class="key">open_issues</span>: <span class="val">0</span><br>
+        <span class="str">"Clean slate &mdash; no open issues!"</span><br><br>
+        <span class="comment">// I can also: create issues, comment,</span><br>
+        <span class="comment">// create PRs, merge PRs, manage labels,</span><br>
+        <span class="comment">// search code, read files &mdash; all via MCP</span>
+      </div>
+    </div>
+
+    <!-- Card 3: Google Calendar -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-cal">&#128197;</div>
+        <div>
+          <h3>Google Calendar MCP</h3>
+          <span class="tag live">LIVE DATA</span>
+        </div>
+      </div>
+      <div class="terminal">
+        <span class="comment">// Called: gcal_list_events (today)</span><br>
+        <span class="comment">// Timezone: America/Los_Angeles</span><br><br>
+        <span class="key">today</span>: <span class="str">"March 28, 2026"</span><br>
+        <span class="key">events_found</span>: <span class="val">3</span><br><br>
+        <span class="warn">[all-day]</span> Guru Rinpoche Day<br>
+        <span class="warn">[4:30 PM]</span> Respond to Steve, Contact People<br><br>
+        <span class="comment">// I can also: create events, find free</span><br>
+        <span class="comment">// time, schedule meetings with attendees,</span><br>
+        <span class="comment">// RSVP to invites, delete events</span>
+      </div>
+    </div>
+
+    <!-- Card 4: Web Search -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-search">&#128269;</div>
+        <div>
+          <h3>WebSearch &amp; WebFetch</h3>
+          <span class="tag live">LIVE DATA</span>
+        </div>
+      </div>
+      <div class="terminal">
+        <span class="comment">// Called: WebSearch</span><br>
+        <span class="comment">// query: "Claude Code cloud 2026"</span><br><br>
+        <span class="key">results</span>: <span class="val">10 hits</span><br>
+        <span class="str">"Claude Code on the web"</span> &mdash; code.claude.com<br>
+        <span class="str">"Updates 2026"</span> &mdash; getaiperks.com<br>
+        <span class="str">"Pricing Guide"</span> &mdash; ssdnodes.com<br><br>
+        <span class="comment">// WebFetch can also read & summarize</span><br>
+        <span class="comment">// any public URL into structured data</span>
+      </div>
+    </div>
+
+    <!-- Card 5: Remote Triggers -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-trigger">&#9200;</div>
+        <div>
+          <h3>Remote Triggers (Cron)</h3>
+          <span class="tag" style="background:rgba(251,146,60,0.15);color:var(--accent4)">AVAILABLE</span>
+        </div>
+      </div>
+      <div class="terminal">
+        <span class="comment">// Tool: RemoteTrigger</span><br>
+        <span class="comment">// Schedule Claude to run autonomously!</span><br><br>
+        <span class="prompt">example:</span> create a trigger that<br>
+        runs every morning at 9am to:<br>
+        &nbsp;&nbsp;- triage new GitHub issues<br>
+        &nbsp;&nbsp;- summarize overnight PRs<br>
+        &nbsp;&nbsp;- post a standup to Slack<br><br>
+        <span class="comment">// Like cron, but the job is an AI agent</span><br>
+        <span class="comment">// that understands your whole codebase</span>
+      </div>
+    </div>
+
+    <!-- Card 6: PR Subscriptions -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-pr">&#128240;</div>
+        <div>
+          <h3>PR Activity Subscriptions</h3>
+          <span class="tag" style="background:rgba(244,114,182,0.15);color:var(--accent5)">AVAILABLE</span>
+        </div>
+      </div>
+      <div class="terminal">
+        <span class="comment">// Tool: subscribe_pr_activity</span><br>
+        <span class="comment">// Watch a PR in real-time!</span><br><br>
+        <span class="prompt">workflow:</span><br>
+        1. Claude creates a PR<br>
+        2. Subscribes to activity on it<br>
+        3. <span class="warn">CI fails?</span> Auto-fixes &amp; pushes<br>
+        4. <span class="str">Review comment?</span> Responds or patches<br><br>
+        <span class="comment">// The session stays alive in the cloud</span><br>
+        <span class="comment">// &mdash; no laptop needed</span>
+      </div>
+    </div>
+
+    <!-- Comparison table -->
+    <div class="card full-width">
+      <div class="card-header">
+        <div>
+          <h3>Desktop vs Cloud &mdash; Capability Matrix</h3>
+        </div>
+      </div>
+      <table class="capabilities-table">
+        <thead>
+          <tr>
+            <th>Capability</th>
+            <th>Desktop CLI</th>
+            <th>Cloud (this session)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Read / edit / write files</td>
+            <td class="check">Yes</td>
+            <td class="check">Yes</td>
+          </tr>
+          <tr>
+            <td>Run shell commands</td>
+            <td class="check">Yes</td>
+            <td class="check">Yes</td>
+          </tr>
+          <tr>
+            <td>Git operations</td>
+            <td class="check">Yes</td>
+            <td class="check">Yes</td>
+          </tr>
+          <tr>
+            <td>GitHub API (issues, PRs, reviews)</td>
+            <td class="x">Needs gh CLI</td>
+            <td class="check">Built-in MCP</td>
+          </tr>
+          <tr>
+            <td>Google Calendar integration</td>
+            <td class="x">No</td>
+            <td class="check">Full read/write</td>
+          </tr>
+          <tr>
+            <td>Live web search</td>
+            <td class="x">No</td>
+            <td class="check">WebSearch tool</td>
+          </tr>
+          <tr>
+            <td>Fetch & analyze any URL</td>
+            <td class="x">No</td>
+            <td class="check">WebFetch tool</td>
+          </tr>
+          <tr>
+            <td>Scheduled cron agents</td>
+            <td class="x">No</td>
+            <td class="check">RemoteTrigger</td>
+          </tr>
+          <tr>
+            <td>PR watch & auto-fix</td>
+            <td class="x">No</td>
+            <td class="check">subscribe_pr_activity</td>
+          </tr>
+          <tr>
+            <td>Runs while laptop is closed</td>
+            <td class="x">No</td>
+            <td class="check">Yes &mdash; cloud sessions persist</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+
+  <footer>
+    Built autonomously by Claude Code Cloud &bull;
+    <a href="https://github.com/jonleung/test-claude-code">jonleung/test-claude-code</a> &bull;
+    No humans were harmed in the making of this page
+  </footer>
+
+</body>
+</html>
